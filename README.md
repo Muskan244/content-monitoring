@@ -138,5 +138,5 @@ content-monitoring/
 - **Deduplication:** `unique_together = ('keyword', 'content_item')` on `Flag` prevents duplicate flags for the same pair. A second scan will not create a second flag; it either skips (if suppressed) or leaves the existing flag alone.
 - **Score is not updated** on re-scan for flags that are `pending` or `relevant`, since the content has not changed.
 - **Mock data is static.** To test that the suppression reset works: update a `ContentItem.last_updated` in the Django admin to a date after the flag was marked irrelevant, then run `POST /scan/` again.
-- **No authentication** — out of scope for this assignment.
-- **SQLite** is used for local simplicity as recommended.
+- **No authentication**
+- **SQLite** is used for local simplicity.
